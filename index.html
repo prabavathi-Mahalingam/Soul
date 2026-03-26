@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>To MY Soulmate❤️</title>
+<style>
+
+body{
+    margin:0;
+    font-family:'Times New Roman';
+    text-align:center;
+    background:black;
+    color:white;
+    overflow-x:hidden;
+}
+
+h1{
+    font-size:42px;
+    margin-top:20px;
+}
+
+button{
+    padding:10px 20px;
+    margin:6px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    background:#ff4d6d;
+    color:white;
+}
+
+p{
+    font-size:22px;
+    padding:20px;
+    line-height:1.6;
+}
+
+img{
+    width:260px;
+    border-radius:20px;
+    margin:10px;
+    animation:float 2s ease-in-out;
+}
+
+@keyframes float{
+    0%{transform:translateY(30px);opacity:0;}
+    50%{transform:translateY(-10px);opacity:1;}
+    100%{transform:translateY(0);opacity:1;}
+}
+
+.heart{
+    position:fixed;
+    bottom:-20px;
+    animation:rise 6s linear infinite;
+}
+
+@keyframes rise{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(-100vh);}
+}
+
+.emoji{
+    position:fixed;
+    top:-20px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(100vh);}
+}
+
+#lockScreen{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:black;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+input{
+    padding:10px;
+    border-radius:10px;
+    border:none;
+    margin:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="lockScreen">
+    <h1>To My Soulmate 💖</h1>
+    <input type="password" id="mainPass">
+    <button onclick="checkMain()">Unlock</button>
+</div>
+
+<h1>💖 Our Lovely Journey 💖</h1>
+<div id="days"></div>
+<div id="content"></div>
+
+<script>
+
+// MAIN PASSWORD
+function checkMain(){
+    let pass = document.getElementById("mainPass").value;
+    if(pass === "keerthi"){
+        document.getElementById("lockScreen").style.display="none";
+    } else {
+        alert("Wrong Password 😢");
+    }
+}
+
+// CREATE DAY BUTTONS
+for(let i=1;i<=22;i++){
+    document.getElementById("days").innerHTML += `<button onclick="loadDay(${i})">Day ${i}</button>`;
+}
+
+// COLORS
+let colors = [
+"#ff4d6d","#ff7a18","#ffb347","#ffd700","#9acd32",
+"#00fa9a","#00ced1","#1e90ff","#9370db","#ff69b4",
+"#ff1493","#ffa07a","#20b2aa","#87cefa","#dda0dd",
+"#ff6347","#40e0d0","#ba55d3","#f08080","#00ff7f",
+"#4682b4","#ff4d6d"
+];
+
+// TEXT (UNCHANGED)
+let text = {
+1:`Na una first patha date 27.11.2022 Sunday apo na expect pannala neeyum nanum ivlo close aguvomnu 💖`,
+2:`Namma rendu perum jolly ah pongal celebrate pannom c section, the heaven period for us 😍`,
+3:`Namba nalla semester exam la mudichitu next semester la vera vera class poitom apo na evlo feel panan theriyuma nee illama 😢`,
+4:`Namba aludhu miss panni oruvaliya 2nd semester mudichitom 😭`,
+5:`Second sem mudinji 3rd sem kulla enter aga porom idhula dha oru twist namba rendu perum ore class onna irundhu adhuku apram vera vera class poitu ipo vera building maaritom 😢`,
+6:`Namba rendu perum vera vera department pona apram vara culturals and alumni period 💖`,
+7:`Oru valiya 4th sem oor thiruvizha pottadhu sem exam leave theni la poitu jolly ah veetu sapadu saptu enjoy pannom 😍`,
+8:`Jolly ah poitu kerala la enjoy pannom and hostel day celebration time jolly ah irundhom 💖`,
+9:`Namba jolly ah ne, na, amma, devappa la vaigai dam ku poitu nalla enjoy pannom 😄`,
+10:`Adada adhukulla 5th sem mudiya podhe christmas time ore fun ah poitu irundhuchu 🎄`,
+11:`Oh my god namba ipo 2025 new year ku vandhutom neeyum nanum first onna celebrate panna year 💖`,
+12:`Ada da naatkal vegama pogudhe 😢`,
+13:`Podu oru happiness ah ipo namba enga iruku oor pongal la irukom 💖`,
+14:`Twinning dress time celebration la 😍`,
+15:`Ipo namba namba 3years hostel life ah miss panna pora hostel day celebration la iurkom, neray fights la hostel day la na pannen ne eppavum enkooda support ah irundhu guide pannuva 💖`,
+16:`Hostel ah vittu ponalum neeyum nanum eppavumey onna irupomnu namba nalla veliya room eduthu jolly ah suthitu anjuvanna pooove moment 💫`,
+17:`La ipo namba ellarum onna thalaivan thalaivi movie ki poitu enjoy pannom 🎬`,
+18:`Namba final year vantom da seniors ah celebrate pandra onam function ore jolly ah pochu 🎊`,
+19:`Ipo namba diwali vibes ku vantome jolly ah diwali celebrate pannitu sweet saptutu enjoy panna time 🪔`,
+20:`Ivlo years onna irundhu ipo thaniya thaniya rendu perum piriyira time vandhuchu room ah vacate pannitu ellarum vera vera dhisaiku pora time 😢`,
+21:`Romba naal ku apram rendu perum onna sandhitha tharunam 💖`,
+22:`Wish you many more returns of the day my soulmate 💖  Ne na enaku romba pudicum ne ella time la yum en koodave irundhu iruka en life la na yar koodayum ipd irundhadhilla eppavum en koodave iru na una vitu thoorama irundhalum na eppavum un nenapula irupan neeyumdha i love you so much and miss you lots diiiii 😭💖`
+};
+
+// LOAD DAY
+function loadDay(day){
+    document.body.style.background = colors[day-1];
+    document.getElementById("content").innerHTML = `
+    <h2 style="font-size:32px;">Day ${day}</h2>
+    <p>${text[day]}</p>
+    <button onclick="checkDayPassword(${day})">🎁 Surprise</button>
+    `;
+}
+
+// DATE PASSWORD
+function checkDayPassword(day){
+    let today = new Date();
+    let dd = String(today.getDate()).padStart(2,'0');
+    let mm = String(today.getMonth()+1).padStart(2,'0');
+    let yy = String(today.getFullYear()).slice(-2);
+
+    let correct = dd+mm+yy;
+
+    let user = prompt("Enter today's password 🔐");
+
+    if(user !== correct){
+        alert("Wrong Password 😢");
+        return;
+    }
+
+    showSurprise(day);
+}
+
+// FINAL FIXED SURPRISE
+function showSurprise(day){
+
+    let audioMap = {
+        1:"audio1.mpeg", 3:"audio2.mpeg", 5:"audio3.mpeg",
+        7:"audio4.mpeg", 9:"audio5.mpeg", 12:"audio6.mpeg",
+        13:"audio7.mpeg", 15:"audio8.mpeg", 17:"audio9.mpeg",
+        20:"audio10.mpeg", 21:"audio11.mpeg", 22:"audio12.mpeg"
+    };
+
+    if(audioMap[day]){
+        let audio = new Audio(audioMap[day]);
+        audio.play().catch(()=>{});
+    }
+
+    document.getElementById("content").innerHTML += `<div id="imgBox"></div>`;
+    let imgBox = document.getElementById("imgBox");
+
+    let imgs = [];
+
+    let imageRanges = {
+        1:[1,4], 2:[5,7], 3:[8,10], 4:[11,13], 5:[14,16],
+        6:[17,19], 7:[20,22], 8:[23,25], 9:[26,28], 10:[29,31],
+        11:[32,34], 12:[35,37], 13:[38,40], 14:[41,43], 15:[44,46],
+        16:[47,48], 17:[49,51], 18:[52,54], 19:[55,57],
+        20:[58,59], 21:[60,61]
+    };
+
+    if(day == 22){
+        for(let i=1;i<=61;i++){
+            imgs.push(`image${i}.jpeg`);
+        }
+    } else {
+        let range = imageRanges[day];
+        for(let i=range[0]; i<=range[1]; i++){
+            imgs.push(`image${i}.jpeg`);
+        }
+    }
+
+    let i=0;
+    function slide(){
+        if(i<imgs.length){
+            imgBox.innerHTML += `<img src="${imgs[i]}">`;
+            i++;
+            setTimeout(slide,1200);
+        } else if(day==22){
+            imgBox.innerHTML += `<h1 style="font-size:40px;">Forever your Betterhalf ❤️</h1>`;
+        }
+    }
+
+    slide();
+}
+
+// HEART
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"%";
+    h.style.fontSize=(15+Math.random()*20)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},400);
+
+// EMOJI
+let emojis=["💖","✨","😍","🥰"];
+setInterval(()=>{
+    let e=document.createElement("div");
+    e.className="emoji";
+    e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+    e.style.left=Math.random()*100+"%";
+    e.style.fontSize=(15+Math.random()*20)+"px";
+    e.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),6000);
+},500);
+
+</script>
+</body>
+</html>
